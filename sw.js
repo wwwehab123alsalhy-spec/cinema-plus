@@ -1,18 +1,19 @@
 'use strict';
 
-const SHELL_CACHE = 'cinemaplus-shell-v3';
+const SHELL_CACHE = 'cinemaplus-shell-v4';
 const OFFLINE_CACHE = 'cinemaplus-offline-media-v1';
 
 const SHELL_ASSETS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/app.js',
-  '/manifest.json',
-  '/assets/icons/apple-touch-icon.png',
-  '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png',
-  '/assets/icons/favicon-32.png'
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './manifest.json',
+  './catalog.json',
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+  './assets/icons/favicon-32.png'
 ];
 
 self.addEventListener('install', event => {
@@ -38,12 +39,10 @@ self.addEventListener('fetch', event => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
+  if (url.pathname.includes('/api/auth/')) return;
 
-  // Never intercept auth/session mutations or non-GET requests
-  if (url.pathname.startsWith('/api/auth/')) return;
-
-  // Network-first for API catalog with cache fallback for offline browsing
-  if (url.pathname.startsWith('/api/movies')) {
+  // Network-first for API or catalog.json with cache fallback
+  if (url.pathname.includes('/api/movies') || url.pathname.endsWith('/catalog.json')) {
     event.respondWith(
       fetch(req)
         .then(res => {
@@ -53,13 +52,13 @@ self.addEventListener('fetch', event => {
           }
           return res;
         })
-        .catch(() => caches.match(req).then(r => r || caches.match(url.pathname)))
+        .catch(() => caches.match(req))
     );
     return;
   }
 
-  // Prefer offline media cache for downloaded posters & videos
-  if (url.pathname.startsWith('/assets/images/')) {
+  // Prefer offline media cache for downloaded posters & images
+  if (url.pathname.includes('/assets/images/')) {
     event.respondWith(
       caches.open(OFFLINE_CACHE).then(off =>
         off.match(req).then(hit => {
@@ -90,7 +89,7 @@ self.addEventListener('fetch', event => {
             }
             return res;
           })
-          .catch(() => cached || caches.match('/index.html'));
+          .catch(() => cached || caches.match('./index.html'));
         return cached || networkFetch;
       })
     );
