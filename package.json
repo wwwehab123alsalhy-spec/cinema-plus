@@ -1,0 +1,13 @@
+{
+  "name": "cinema-plus-pwa",
+  "version": "1.0.0",
+  "description": "سينما بلس - تطبيق بث أفلام عربي قابل للتثبيت على الآيفون مع تسجيل دخول وتنزيل وتحديث أسبوعي",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
