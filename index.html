@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="سينما بلس — تطبيق بث وتنزيل أفلام حديثة وكلاسيكية مع تسجيل الدخول والتحديث الأسبوعي التلقائي وقابلية التثبيت على الآيفون." />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="سينما بلس" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>سينما بلس — أفلام حديثة وكلاسيكية</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Desktop / Top Bar Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandBtn" role="button" tabindex="0" aria-label="العودة إلى الرئيسية">
+        <img src="/assets/icons/icon-192.png" alt="شعار سينما بلس" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">سينما بلس</span>
+          <span class="brand-tag">تحديث أسبوعي</span>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-link active" data-view="home" id="navHomeDesktop">الرئيسية</button>
+        <button class="nav-link" data-view="explore" id="navExploreDesktop">استكشف</button>
+        <button class="nav-link" data-view="downloads" id="navDownloadsDesktop">
+          التنزيلات
+          <span class="nav-count" id="dlBadgeDesktop" hidden>0</span>
+        </button>
+        <button class="nav-link" data-view="mylist" id="navListDesktop">قائمتي</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="openSearchBtn" aria-label="بحث عن فيلم" title="بحث">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button class="icon-btn" id="openInstallBtn" aria-label="تثبيت على الآيفون" title="تثبيت على الآيفون">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        </button>
+        <button class="icon-btn" id="openUpdatesBtn" aria-label="تحديثات الأسبوع" title="تحديثات الأسبوع">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span class="update-dot" id="updateDot" aria-hidden="true"></span>
+        </button>
+        <button class="auth-chip" id="topAuthBtn">
+          <span>تسجيل الدخول</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offline Connection Banner -->
+  <div class="offline-banner" id="offlineBanner" hidden>
+    <span>أنت الآن بدون اتصال بالإنترنت — يمكنك تشغيل الأفلام المحفوظة من قسم التنزيلات.</span>
+  </div>
+
+  <!-- Main Views Container -->
+  <main class="main-content" id="mainContent">
+
+    <!-- VIEW: HOME -->
+    <section class="view active" id="view-home" data-view="home">
+      <!-- Hero Showcase -->
+      <div class="hero" id="heroSection">
+        <div class="hero-backdrop" id="heroBackdrop"></div>
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div class="hero-meta-top" id="heroMetaTop"></div>
+          <h1 class="hero-title" id="heroTitle">سينما بلس</h1>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroPlayBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              <span>شاهد الآن</span>
+            </button>
+            <button class="btn btn-secondary" id="heroDownloadBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+              <span>تنزيل</span>
+            </button>
+            <button class="btn btn-ghost" id="heroInfoBtn">التفاصيل</button>
+          </div>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="الأفلام المميزة"></div>
+        </div>
+      </div>
+
+      <!-- Weekly Sync Strip -->
+      <div class="weekly-strip" id="weeklyStrip">
+        <div class="weekly-strip-info">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          <div>
+            <strong id="weeklyStripTitle">التحديث الأسبوعي مفعّل</strong>
+            <span id="weeklyStripSub">جاري تحميل حالة التحديث…</span>
+          </div>
+        </div>
+        <button class="btn-link" id="weeklyStripBtn">تحديث الآن</button>
+      </div>
+
+      <!-- Continue Watching Row (shown when user has progress) -->
+      <div class="row-section" id="continueSection" hidden>
+        <div class="row-header">
+          <h2>متابعة المشاهدة</h2>
+        </div>
+        <div class="movie-row" id="continueRow"></div>
+      </div>
+
+      <!-- Added This Week -->
+      <div class="row-section">
+        <div class="row-header">
+          <h2>مضاف هذا الأسبوع</h2>
+          <button class="row-more" data-filter-week="1">عرض الكل</button>
+        </div>
+        <div class="movie-row" id="weeklyRow"></div>
+      </div>
+
+      <!-- Modern Movies -->
+      <div class="row-section">
+        <div class="row-header">
+          <h2>أفلام حديثة</h2>
+          <button class="row-more" data-filter-era="modern">عرض الكل</button>
+        </div>
+        <div class="movie-row" id="modernRow"></div>
+      </div>
+
+      <!-- Classic Movies -->
+      <div class="row-section">
+        <div class="row-header">
+          <h2>كلاسيكيات السينما</h2>
+          <button class="row-more" data-filter-era="classic">عرض الكل</button>
+        </div>
+        <div class="movie-row" id="classicRow"></div>
+      </div>
+
+      <!-- Most Watched -->
+      <div class="row-section">
+        <div class="row-header">
+          <h2>الأكثر مشاهدة</h2>
+          <button class="row-more" data-filter-sort="views">عرض الكل</button>
+        </div>
+        <div class="movie-row" id="popularRow"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: EXPLORE / SEARCH -->
+    <section class="view" id="view-explore" data-view="explore">
+      <div class="page-header">
+        <h2>استكشف المكتبة</h2>
+        <p class="page-sub">ابحث بين الأفلام الحديثة والكلاسيكية وصفِّ حسب التصنيف</p>
+      </div>
+
+      <div class="search-panel">
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="exploreSearchInput" placeholder="ابحث باسم الفيلم، المخرج، السنة، أو النوع…" autocomplete="off" />
+          <button class="clear-search" id="clearSearchBtn" hidden aria-label="مسح البحث">×</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="segmented" role="tablist" aria-label="تصفية حسب الفترة">
+            <button class="seg-btn active" data-era="">الكل</button>
+            <button class="seg-btn" data-era="modern">حديثة</button>
+            <button class="seg-btn" data-era="classic">قديمة / كلاسيك</button>
+          </div>
+          <select id="exploreSortSelect" class="select-control" aria-label="ترتيب النتائج">
+            <option value="featured">المقترح</option>
+            <option value="rating">الأعلى تقييماً</option>
+            <option value="year">الأحدث إصداراً</option>
+            <option value="oldest">الأقدم كلاسيكياً</option>
+            <option value="views">الأكثر مشاهدة</option>
+          </select>
+        </div>
+
+        <div class="genre-chips" id="genreChips"></div>
+      </div>
+
+      <div class="results-meta" id="exploreResultsMeta"></div>
+      <div class="movie-grid" id="exploreGrid"></div>
+    </section>
+
+    <!-- VIEW: DOWNLOADS -->
+    <section class="view" id="view-downloads" data-view="downloads">
+      <div class="page-header">
+        <h2>التنزيلات والمشاهدة بدون نت</h2>
+        <p class="page-sub">الأفلام المحفوظة محلياً داخل ذاكرة جهازك وتعمل حتى بدون اتصال بالإنترنت</p>
+      </div>
+
+      <div class="storage-card">
+        <div class="storage-top">
+          <div>
+            <strong>المساحة المستخدمة للمحفوظات</strong>
+            <span id="storageCountLabel">0 أفلام محفوظة</span>
+          </div>
+          <span class="storage-mb" id="storageMbLabel" dir="ltr">0 MB</span>
+        </div>
+        <div class="storage-bar">
+          <div class="storage-fill" id="storageFill" style="width: 0%"></div>
+        </div>
+        <p class="storage-note">على الآيفون (iOS Safari): يتم حفظ البيانات والترجمات والغلاف ونسخة الوسائط ضمن Cache Storage وIndexedDB عند توفر مساحة المتصفح.</p>
+      </div>
+
+      <div id="downloadsList" class="downloads-list"></div>
+    </section>
+
+    <!-- VIEW: MY LIST -->
+    <section class="view" id="view-mylist" data-view="mylist">
+      <div class="page-header">
+        <h2>قائمتي المفضلة</h2>
+        <p class="page-sub">الأفلام التي حفظتها لمشاهدتها لاحقاً</p>
+      </div>
+      <div id="mylistContent"></div>
+    </section>
+
+    <!-- VIEW: PROFILE -->
+    <section class="view" id="view-profile" data-view="profile">
+      <div class="page-header">
+        <h2>حسابي والإعدادات</h2>
+        <p class="page-sub">إدارة حسابك، التحديث الأسبوعي، وتثبيت التطبيق على الآيفون</p>
+      </div>
+      <div id="profileContent"></div>
+    </section>
+  </main>
+
+  <!-- iPhone / Mobile Bottom Navigation Bar -->
+  <nav class="bottom-nav" id="bottomNav" aria-label="شريط التنقل السفلي">
+    <button class="bnav-item active" data-view="home" id="bnavHome">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button class="bnav-item" data-view="explore" id="bnavExplore">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>استكشف</span>
+    </button>
+    <button class="bnav-item" data-view="downloads" id="bnavDownloads">
+      <div class="bnav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        <span class="bnav-badge" id="dlBadgeMobile" hidden>0</span>
+      </div>
+      <span>التنزيلات</span>
+    </button>
+    <button class="bnav-item" data-view="mylist" id="bnavList">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+      <span>قائمتي</span>
+    </button>
+    <button class="bnav-item" data-view="profile" id="bnavProfile">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>حسابي</span>
+    </button>
+  </nav>
+
+  <!-- MOVIE DETAILS MODAL -->
+  <div class="modal-backdrop" id="movieModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet detail-sheet">
+      <button class="modal-close" id="closeMovieModal" aria-label="إغلاق">×</button>
+      <div class="detail-hero">
+        <img id="detailBackdrop" src="" alt="" />
+        <div class="detail-hero-scrim"></div>
+        <div class="detail-hero-info">
+          <div class="detail-badges" id="detailBadges"></div>
+          <h2 id="modalTitle"></h2>
+          <p class="detail-en" id="detailTitleEn"></p>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-actions">
+          <button class="btn btn-primary" id="detailPlayBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>تشغيل</span>
+          </button>
+          <button class="btn btn-secondary" id="detailDownloadBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            <span id="detailDownloadLabel">تنزيل</span>
+          </button>
+          <button class="btn btn-ghost" id="detailFavBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            <span id="detailFavLabel">قائمتي</span>
+          </button>
+        </div>
+
+        <div class="download-progress-wrap" id="detailDlProgress" hidden>
+          <div class="dl-prog-top">
+            <span id="detailDlStatus">جاري التنزيل…</span>
+            <span id="detailDlPercent">0%</span>
+          </div>
+          <div class="storage-bar"><div class="storage-fill" id="detailDlFill" style="width:0%"></div></div>
+        </div>
+
+        <p class="detail-desc" id="detailDesc"></p>
+
+        <div class="detail-specs" id="detailSpecs"></div>
+
+        <div class="rating-widget">
+          <span class="rating-widget-label">قيّم الفيلم:</span>
+          <div class="rating-stars" id="detailRatingStars"></div>
+        </div>
+
+        <div class="license-note" id="detailLicense"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div class="player-overlay" id="playerOverlay" hidden role="dialog" aria-modal="true" aria-label="مشغل الفيديو">
+    <div class="player-header">
+      <button class="icon-btn player-back" id="closePlayerBtn" aria-label="إغلاق المشغل">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+      <div class="player-title-wrap">
+        <strong id="playerTitle"></strong>
+        <span id="playerSubtitleMeta"></span>
+      </div>
+      <div class="player-header-badges">
+        <span class="pill-badge" id="playerSourceBadge">بث مباشر</span>
+      </div>
+    </div>
+
+    <div class="player-stage" id="playerStage">
+      <video id="videoEl" playsinline webkit-playsinline preload="metadata"></video>
+
+      <!-- Fallback animated cinema preview when remote MP4 is unreachable or offline -->
+      <div class="preview-stage" id="previewStage" hidden>
+        <img id="previewBackdrop" src="" alt="" class="preview-bg" />
+        <div class="preview-vignette"></div>
+        <div class="preview-center-note" id="previewStatusNote"></div>
+      </div>
+
+      <div class="subtitle-box" id="subtitleBox" hidden>
+        <span id="subtitleText"></span>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <div class="seek-wrap">
+        <span id="playerCurrentTime">00:00</span>
+        <input type="range" id="playerSeek" min="0" max="100" value="0" step="0.1" aria-label="شريط التقدم" />
+        <span id="playerDuration">00:00</span>
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <button class="ctrl-btn" id="seekBackBtn" title="رجوع 10 ثوانٍ">10-</button>
+          <button class="ctrl-btn play-toggle" id="playPauseBtn" aria-label="تشغيل أو إيقاف">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" id="playPauseIcon"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </button>
+          <button class="ctrl-btn" id="seekFwdBtn" title="تقديم 10 ثوانٍ">10+</button>
+        </div>
+        <div class="ctrl-group">
+          <button class="ctrl-btn text-ctrl active" id="toggleSubsBtn">ترجمة</button>
+          <button class="ctrl-btn text-ctrl" id="speedBtn">1x</button>
+          <button class="ctrl-btn" id="fullscreenBtn" aria-label="ملء الشاشة">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-sheet small-sheet">
+      <button class="modal-close" id="closeAuthModal" aria-label="إغلاق">×</button>
+      <div class="auth-header">
+        <img src="/assets/icons/icon-192.png" alt="سينما بلس" class="auth-logo" />
+        <h2 id="authModalTitle">تسجيل الدخول</h2>
+        <p id="authModalSub">احفظ قائمتك المفضلة وموضع المشاهدة وتقييماتك على حسابك</p>
+      </div>
+
+      <div class="segmented auth-tabs">
+        <button class="seg-btn active" id="authTabLogin">دخول</button>
+        <button class="seg-btn" id="authTabRegister">حساب جديد</button>
+      </div>
+
+      <form id="authForm" class="auth-form" novalidate>
+        <div class="form-group" id="nameFieldGroup" hidden>
+          <label for="authName">الاسم الكامل</label>
+          <input type="text" id="authName" placeholder="مثال: علي حسين" autocomplete="name" />
+        </div>
+        <div class="form-group">
+          <label for="authEmail">البريد الإلكتروني</label>
+          <input type="email" id="authEmail" placeholder="name@example.com" dir="ltr" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">كلمة المرور</label>
+          <input type="password" id="authPassword" placeholder="6 أحرف على الأقل" autocomplete="current-password" required />
+        </div>
+        <p class="form-error" id="authError" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">تسجيل الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- iPHONE INSTALL GUIDE MODAL -->
+  <div class="modal-backdrop" id="installModal" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-sheet small-sheet">
+      <button class="modal-close" id="closeInstallModal" aria-label="إغلاق">×</button>
+      <div class="auth-header">
+        <img src="/assets/icons/apple-touch-icon.png" alt="أيقونة الآيفون" class="auth-logo" />
+        <h2 id="installTitle">تثبيت سينما بلس على الآيفون</h2>
+        <p>يعمل كتطبيق مستقل بملء الشاشة مباشرة من متصفح Safari بدون الحاجة إلى App Store</p>
+      </div>
+      <div id="installStandaloneBadge" class="standalone-ok" hidden>التطبيق مثبّت ويعمل الآن بوضع ملء الشاشة.</div>
+      <ol class="install-steps">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>افتح الرابط في Safari</strong>
+            <p>تأكد من فتح التطبيق عبر متصفح Safari الأساسي على جهاز الآيفون.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>اضغط زر المشاركة</strong>
+            <p>ستجده في أسفل شاشة Safari (مربع يخرج منه سهم للأعلى).</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>اختر "إضافة إلى الصفحة الرئيسية"</strong>
+            <p>Add to Home Screen — ثم اضغط <strong>إضافة</strong> في أعلى الشاشة.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="install-note">
+        <strong>ملاحظة تقنية:</strong> لتوفير نسخة <code>.ipa</code> رسمية عبر App Store يلزم جهاز Mac مع Xcode وحساب مطوّر Apple، أما نسخة PWA هذه فهي جاهزة للتثبيت الفوري على الآيفون.
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY UPDATES MODAL -->
+  <div class="modal-backdrop" id="updatesModal" hidden role="dialog" aria-modal="true" aria-labelledby="updatesTitle">
+    <div class="modal-sheet small-sheet">
+      <button class="modal-close" id="closeUpdatesModal" aria-label="إغلاق">×</button>
+      <div class="updates-head">
+        <h2 id="updatesTitle">مركز التحديث الأسبوعي</h2>
+        <p>يتم تحديث قائمة الأفلام تلقائياً كل 7 أيام، ويمكنك المزامنة يدوياً بأي وقت.</p>
+      </div>
+
+      <div class="updates-stats" id="updatesStats"></div>
+
+      <button class="btn btn-primary btn-block" id="runUpdateNowBtn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        <span>فحص وتحديث الأفلام الآن</span>
+      </button>
+
+      <div class="tmdb-box">
+        <label for="tmdbKeyInput">ربط TMDB API (اختياري لجلب أفلام أسبوعية حية)</label>
+        <div class="tmdb-row">
+          <input type="password" id="tmdbKeyInput" placeholder="أدخل مفتاح TMDB API Key" dir="ltr" />
+          <button class="btn btn-secondary" id="saveTmdbBtn">حفظ</button>
+        </div>
+        <span class="tmdb-hint" id="tmdbStatusHint">الحالة: يتم التحديث من دفعات المكتبة الأسبوعية المدمجة.</span>
+      </div>
+
+      <div class="updates-log-wrap">
+        <h3>سجل التحديثات الأخيرة</h3>
+        <div id="updatesLog" class="updates-log"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
