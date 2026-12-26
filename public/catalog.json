@@ -1,0 +1,764 @@
+{
+  "movies": [
+    {
+      "id": "dune-voyager",
+      "titleAr": "رحلة الأفق الصامت",
+      "titleEn": "Horizon of Silence",
+      "year": 2026,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8.9,
+      "durationMin": 128,
+      "quality": "4K",
+      "ageRating": "PG-13",
+      "genres": [
+        "خيال علمي",
+        "مغامرة",
+        "دراما"
+      ],
+      "director": "طارق الدليمي",
+      "cast": [
+        "سامر الجبوري",
+        "نور الهدى",
+        "كريم المنصور"
+      ],
+      "poster": "./assets/images/poster_desert_echo.jpg",
+      "backdrop": "./assets/images/hero_main.jpg",
+      "badge": "جديد هذا الأسبوع",
+      "featured": true,
+      "addedThisWeek": true,
+      "views": 48200,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 28,
+      "license": "Creative Commons / Demo Showcase",
+      "description": "في صحراء شاسعة تبتلع الزمن، يكتشف رائد فضاء وحيد نصباً حجرياً قديماً يفتح بوابة نحو ذاكرة البشرية الضائعة قبل ألف عام، ليبدأ صراعاً هادئاً بين العلم والإيمان والبقاء.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "في عمق الصحراء الصامتة… تبدأ كل الأسئلة."
+        },
+        {
+          "start": 5,
+          "end": 11,
+          "text": "البحث عن الإشارة الأخيرة استغرق سبع سنوات من العزلة."
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "text": "هذا النصب لم يُبنَ بيد بشرية… إنه ينتظرنا منذ البداية."
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "text": "هل تسمع الصدى؟ الوقت يتوقف حين نقترب من البوابة."
+        },
+        {
+          "start": 26,
+          "end": 35,
+          "text": "كل ما نعرفه عن الأرض… كان مجرد الفصل الأول."
+        }
+      ]
+    },
+    {
+      "id": "sintel-ember",
+      "titleAr": "سينتيل: عهد التنين",
+      "titleEn": "Sintel",
+      "year": 2025,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8.4,
+      "durationMin": 15,
+      "quality": "4K",
+      "ageRating": "PG-13",
+      "genres": [
+        "فانتازيا",
+        "أكشن",
+        "مغامرة"
+      ],
+      "director": "كولين ليفي",
+      "cast": [
+        "هالينا راين",
+        "توم دي روسيندال"
+      ],
+      "poster": "./assets/images/poster_sintel_fantasy.jpg",
+      "backdrop": "./assets/images/hero_dragon.jpg",
+      "badge": "الأكثر مشاهدة",
+      "featured": true,
+      "addedThisWeek": true,
+      "views": 64150,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 19,
+      "license": "Blender Foundation (CC BY 3.0)",
+      "description": "محاربة شابة تعبر الجبال الجليدية والوديان المحترقة بحثاً عن تنين صغير أنقذته يوماً، لتكتشف في نهاية رحلتها حقيقة مؤلمة تفوق كل ما توقعته.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "سينتيل… فيلم فانتازيا مفتوح المصدر من استوديو بليندر."
+        },
+        {
+          "start": 5,
+          "end": 12,
+          "text": "أبحث عنه عبر الجبال الثلجية منذ شتاء كامل."
+        },
+        {
+          "start": 12,
+          "end": 19,
+          "text": "لم أترك صديقي الصغير وحيداً يوماً… ولن أفعل الآن."
+        },
+        {
+          "start": 19,
+          "end": 28,
+          "text": "أحياناً يكون الخوف أقوى سلاح في مواجهة الظلام."
+        }
+      ]
+    },
+    {
+      "id": "night-bridge",
+      "titleAr": "أضواء الجسر العتيق",
+      "titleEn": "Midnight on the Bridge",
+      "year": 2026,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8.7,
+      "durationMin": 112,
+      "quality": "FHD",
+      "ageRating": "R",
+      "genres": [
+        "غموض",
+        "جريمة",
+        "دراما"
+      ],
+      "director": "مصطفى العبيدي",
+      "cast": [
+        "أحمد الخالدي",
+        "رنا سالم",
+        "يوسف العاني"
+      ],
+      "poster": "./assets/images/poster_night_baghdad.jpg",
+      "backdrop": "./assets/images/hero_bridge.jpg",
+      "badge": "جديد هذا الأسبوع",
+      "featured": true,
+      "addedThisWeek": true,
+      "views": 39400,
+      "language": "عربي",
+      "sizeMb": 24,
+      "license": "Demo Showcase",
+      "description": "في ليلة ماطرة على ضفاف النهر، يُستدعى محقق متقاعد لكشف لغز اختفاء غامض يعود خيطه الأول إلى حادثة طويت ملفاتها قبل عشرين عاماً.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "الجسر يحتفظ بأسراره حتى بعد أن يهدأ المطر."
+        },
+        {
+          "start": 5,
+          "end": 11,
+          "text": "الشاهد الوحيد ترك رسالة من ثلاثة أسطر واختفى."
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "text": "في هذه المدينة… لا شيء يحدث صدفة."
+        },
+        {
+          "start": 18,
+          "end": 26,
+          "text": "لا بد من العودة إلى الملف القديم قبل شروق الشمس."
+        }
+      ]
+    },
+    {
+      "id": "gothic-manor",
+      "titleAr": "قصر الضباب",
+      "titleEn": "House on the Mist",
+      "year": 2024,
+      "era": "modern",
+      "type": "movie",
+      "rating": 7.9,
+      "durationMin": 104,
+      "quality": "FHD",
+      "ageRating": "R",
+      "genres": [
+        "رعب",
+        "غموض"
+      ],
+      "director": "ليلى حسن",
+      "cast": [
+        "مازن توفيق",
+        "دينا رشيد"
+      ],
+      "poster": "./assets/images/poster_horror_manor.jpg",
+      "backdrop": "./assets/images/hero_manor.jpg",
+      "badge": "رعب مختار",
+      "featured": true,
+      "addedThisWeek": false,
+      "views": 28900,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 22,
+      "license": "Demo Showcase",
+      "description": "عائلة ترث قصراً فيكتورياً معزولاً على قمة تل يغطيه الضباب الدائم، لتكتشف أن النافذة الوحيدة المضاءة في الطابق العلوي تخفي حكاية لم تُروَ بعد.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 5,
+          "text": "كل القرية حذرتنا من الصعود إلى التل بعد الغروب."
+        },
+        {
+          "start": 5,
+          "end": 11,
+          "text": "الضوء في النافذة العليا لم ينطفئ منذ عام ١٩٧٤."
+        },
+        {
+          "start": 11,
+          "end": 18,
+          "text": "هل سمعت صوت الباب يغلق في الطابق السفلي؟"
+        }
+      ]
+    },
+    {
+      "id": "classic-noir-1946",
+      "titleAr": "ظلال الجاز (كلاسيك)",
+      "titleEn": "Shadows in the Rain",
+      "year": 1946,
+      "era": "classic",
+      "type": "movie",
+      "rating": 8.6,
+      "durationMin": 96,
+      "quality": "HD",
+      "ageRating": "PG",
+      "genres": [
+        "كلاسيك",
+        "جريمة",
+        "دراما"
+      ],
+      "director": "روبرت مارلو",
+      "cast": [
+        "آرثر كول",
+        "كلارا فينس"
+      ],
+      "poster": "./assets/images/poster_classic_noir.jpg",
+      "backdrop": "./assets/images/poster_classic_noir.jpg",
+      "badge": "كلاسيك نادر",
+      "featured": false,
+      "addedThisWeek": false,
+      "views": 19300,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 18,
+      "license": "Public Domain Inspired Showcase",
+      "description": "تحفة بالأبيض والأسود من العصر الذهبي لسينما النوار؛ محقق يلاحق شهادة مفقودة عبر نوادي الجاز الهادئة وشوارع المدينة المغمورة بالمطر.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "كان الجاز هو الموسيقى الوحيدة التي تفهم حزن المدينة."
+        },
+        {
+          "start": 6,
+          "end": 13,
+          "text": "الظلال تكذب أقل من الوجوه في هذا الحي."
+        },
+        {
+          "start": 13,
+          "end": 20,
+          "text": "أغلقت معطفي وخرجت نحو الحقيقة الأخيرة."
+        }
+      ]
+    },
+    {
+      "id": "metropolis-1927",
+      "titleAr": "متروبوليس (1927)",
+      "titleEn": "Metropolis",
+      "year": 1927,
+      "era": "classic",
+      "type": "movie",
+      "rating": 8.3,
+      "durationMin": 148,
+      "quality": "HD",
+      "ageRating": "PG",
+      "genres": [
+        "كلاسيك",
+        "خيال علمي",
+        "دراما"
+      ],
+      "director": "فريتز لانغ",
+      "cast": [
+        "بريجيت هيلم",
+        "ألفريد أبيل",
+        "غوستاف فروليخ"
+      ],
+      "poster": "./assets/images/poster_metropolis_1927.jpg",
+      "backdrop": "./assets/images/hero_main.jpg",
+      "badge": "تراث عالمي",
+      "featured": false,
+      "addedThisWeek": false,
+      "views": 31700,
+      "language": "صامت / لوحات عربية",
+      "sizeMb": 26,
+      "license": "Historic Classic Metadata / Demo Stream",
+      "description": "أيقونة الخيال العلمي التاريخية عن مدينة مستقبلية مقسمة بين أبراج السماء وأنفاق العمال تحت الأرض، حيث تبدأ رحلة مصالحة بين العقل واليد والقلب.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "الوسيط بين العقل واليدين لا بد أن يكون القلب."
+        },
+        {
+          "start": 6,
+          "end": 13,
+          "text": "متروبوليس — أحد أعظم أفلام السينما الصامتة في التاريخ."
+        },
+        {
+          "start": 13,
+          "end": 21,
+          "text": "تستمر الآلات بالعمل بينما تتوق المدينة إلى الضوء."
+        }
+      ]
+    },
+    {
+      "id": "monolith-signal",
+      "titleAr": "إشارة ما بعد المدار",
+      "titleEn": "Beyond the Monolith",
+      "year": 2026,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8.2,
+      "durationMin": 118,
+      "quality": "4K",
+      "ageRating": "PG-13",
+      "genres": [
+        "خيال علمي",
+        "غموض"
+      ],
+      "director": "زياد الكبيسي",
+      "cast": [
+        "حسام الراوي",
+        "سارة كامل"
+      ],
+      "poster": "./assets/images/poster_horizon_monolith.jpg",
+      "backdrop": "./assets/images/hero_main.jpg",
+      "badge": "4K HDR",
+      "featured": false,
+      "addedThisWeek": true,
+      "views": 22450,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 25,
+      "license": "Demo Showcase",
+      "description": "بعثة علمية تصل إلى محطة مراقبة مهجورة خارج مدار زحل فتلتقط نبضات صوتية متكررة تطابق ترددات قديمة من كوكب الأرض.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "تردد الإشارة يتكرر كل سبع ثوانٍ بدقة مذهلة."
+        },
+        {
+          "start": 6,
+          "end": 12,
+          "text": "المصدر ليس قمراً طبيعياً… إنه جسم صلب."
+        }
+      ]
+    },
+    {
+      "id": "red-planet-run",
+      "titleAr": "الغبار القرمزي",
+      "titleEn": "Crimson Dust",
+      "year": 2023,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8,
+      "durationMin": 134,
+      "quality": "FHD",
+      "ageRating": "PG-13",
+      "genres": [
+        "أكشن",
+        "خيال علمي",
+        "مغامرة"
+      ],
+      "director": "عمر البصراوي",
+      "cast": [
+        "ميثم كريم",
+        "آية فلاح"
+      ],
+      "poster": "./assets/images/poster_red_planet.jpg",
+      "backdrop": "./assets/images/hero_main.jpg",
+      "badge": "أكشن مشوق",
+      "featured": false,
+      "addedThisWeek": false,
+      "views": 34200,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 23,
+      "license": "Demo Showcase",
+      "description": "خلال عاصفة ترابية هائلة على كوكب قاحل، يتسابق فريق إنقاذ مع الزمن لإخراج مركبتهم الأخيرة قبل انقطاع الاتصال تماماً.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "سرعة الرياح تجاوزت مئة وخمسين كيلومتراً في الساعة."
+        },
+        {
+          "start": 6,
+          "end": 12,
+          "text": "أمامنا أربع دقائق فقط للوصول إلى منصة الإطلاق."
+        }
+      ]
+    },
+    {
+      "id": "rain-chase",
+      "titleAr": "مطاردة منتصف الليل",
+      "titleEn": "Rain Pursuit",
+      "year": 2025,
+      "era": "modern",
+      "type": "movie",
+      "rating": 7.8,
+      "durationMin": 98,
+      "quality": "FHD",
+      "ageRating": "R",
+      "genres": [
+        "أكشن",
+        "جريمة"
+      ],
+      "director": "باسم نوري",
+      "cast": [
+        "علي ستار",
+        "زينب قاسم"
+      ],
+      "poster": "./assets/images/poster_rain_chase.jpg",
+      "backdrop": "./assets/images/hero_bridge.jpg",
+      "badge": "إثارة",
+      "featured": false,
+      "addedThisWeek": false,
+      "views": 27600,
+      "language": "عربي",
+      "sizeMb": 21,
+      "license": "Demo Showcase",
+      "description": "سائق توصيل هادئ يتورط رغماً عنه في مطاردة ليلية عبر جسور المدينة بعد استلام طرد غامض من مجهول.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "لا تنظر في المرآة الخلفية… استمر بالسير."
+        },
+        {
+          "start": 6,
+          "end": 12,
+          "text": "المخرج القادم يبعد كيلومتراً واحداً فقط."
+        }
+      ]
+    },
+    {
+      "id": "ember-peak",
+      "titleAr": "قمة اللهب",
+      "titleEn": "Ember Peak",
+      "year": 2024,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8.1,
+      "durationMin": 121,
+      "quality": "4K",
+      "ageRating": "PG-13",
+      "genres": [
+        "فانتازيا",
+        "أكشن"
+      ],
+      "director": "دانيال كارتر",
+      "cast": [
+        "ليونارد هاريس",
+        "صوفيا ميلر"
+      ],
+      "poster": "./assets/images/poster_ember_peak.jpg",
+      "backdrop": "./assets/images/hero_dragon.jpg",
+      "badge": "ملحمي",
+      "featured": false,
+      "addedThisWeek": false,
+      "views": 31100,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 27,
+      "license": "Demo Showcase",
+      "description": "على قمم الجبال البركانية، تتحد قبيلتان متخاصمتان لأول مرة لحماية الممر الوحيد المؤدي إلى وادي السلام.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "الرماد لا يمحو الذاكرة… بل يختبر الشجاعة."
+        },
+        {
+          "start": 6,
+          "end": 13,
+          "text": "عند الفجر نبدأ الصعود إلى القمة."
+        }
+      ]
+    },
+    {
+      "id": "midnight-fog-1968",
+      "titleAr": "ضباب 1968 (كلاسيك)",
+      "titleEn": "Midnight Fog",
+      "year": 1968,
+      "era": "classic",
+      "type": "movie",
+      "rating": 7.7,
+      "durationMin": 92,
+      "quality": "HD",
+      "ageRating": "PG-13",
+      "genres": [
+        "كلاسيك",
+        "رعب",
+        "غموض"
+      ],
+      "director": "جورج ميلتون",
+      "cast": [
+        "إدوارد غرانت",
+        "هيلين رايت"
+      ],
+      "poster": "./assets/images/poster_midnight_fog.jpg",
+      "backdrop": "./assets/images/hero_manor.jpg",
+      "badge": "كلاسيك 1968",
+      "featured": false,
+      "addedThisWeek": false,
+      "views": 15800,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 17,
+      "license": "Public Domain Inspired Showcase",
+      "description": "من كلاسيكيات الرعب النفسي في أواخر الستينيات؛ ليلة طويلة يحاصر فيها الضباب مجموعة من المسافرين داخل نزل حجري قديم.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "الباب الرئيسي مغلق… والهاتف مقطوع تماماً."
+        },
+        {
+          "start": 6,
+          "end": 12,
+          "text": "علينا الانتظار حتى ينقشع الضباب في الصباح."
+        }
+      ]
+    },
+    {
+      "id": "ancient-gates",
+      "titleAr": "بوابات بابل المنسية",
+      "titleEn": "Forgotten Gates",
+      "year": 1998,
+      "era": "classic",
+      "type": "movie",
+      "rating": 8.5,
+      "durationMin": 141,
+      "quality": "HD",
+      "ageRating": "PG",
+      "genres": [
+        "مغامرة",
+        "دراما",
+        "كلاسيك"
+      ],
+      "director": "فؤاد التكريتي",
+      "cast": [
+        "خالد النعيمي",
+        "مروة سعيد"
+      ],
+      "poster": "./assets/images/poster_ancient_gates.jpg",
+      "backdrop": "./assets/images/hero_main.jpg",
+      "badge": "مختارات ذهبية",
+      "featured": false,
+      "addedThisWeek": false,
+      "views": 42800,
+      "language": "عربي",
+      "sizeMb": 20,
+      "license": "Demo Showcase",
+      "description": "ملحمة سينمائية تستحضر رحلة باحث آثار شاب يتتبع خرائط قديمة عبر الأقواس الحجرية ليكتشف مخطوطات غيرت نظرتنا للتاريخ.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "الحجارة القديمة لا تنسى من بنوها."
+        },
+        {
+          "start": 6,
+          "end": 13,
+          "text": "خلف هذا القوس يرقد أرشيف كامل من الحكايات."
+        }
+      ]
+    }
+  ],
+  "weeklyQueue": [
+    {
+      "id": "echo-of-ur-2026",
+      "titleAr": "صدى أور (عرض أسبوعي)",
+      "titleEn": "Echo of Ur",
+      "year": 2026,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8.8,
+      "durationMin": 116,
+      "quality": "4K",
+      "ageRating": "PG-13",
+      "genres": [
+        "دراما",
+        "مغامرة",
+        "خيال علمي"
+      ],
+      "director": "حيدر السامرائي",
+      "cast": [
+        "محمد الطائي",
+        "هبة كامل"
+      ],
+      "poster": "./assets/images/poster_desert_echo.jpg",
+      "backdrop": "./assets/images/hero_main.jpg",
+      "badge": "إصدار الأسبوع",
+      "featured": false,
+      "addedThisWeek": true,
+      "views": 5400,
+      "language": "عربي",
+      "sizeMb": 22,
+      "license": "Weekly Update Showcase",
+      "description": "وُصلت الآن ضمن تحديث الأسبوع الجديد: رحلة بصرية شاعرية بين الماضي والمستقبل تتقاطع فيها رسائل من زمنين مختلفين.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "أضيف هذا الفيلم تلقائياً ضمن التحديث الأسبوعي."
+        },
+        {
+          "start": 6,
+          "end": 12,
+          "text": "صدى أور — حكاية لا يطويها الغبار."
+        }
+      ]
+    },
+    {
+      "id": "classic-casablanca-night-1952",
+      "titleAr": "مقهى السحاب 1952 (مرمم)",
+      "titleEn": "Cloud Cafe 1952",
+      "year": 1952,
+      "era": "classic",
+      "type": "movie",
+      "rating": 8.4,
+      "durationMin": 101,
+      "quality": "HD",
+      "ageRating": "PG",
+      "genres": [
+        "كلاسيك",
+        "دراما",
+        "غموض"
+      ],
+      "director": "هنري بليك",
+      "cast": [
+        "بول نيومان",
+        "فيرونيكا كلير"
+      ],
+      "poster": "./assets/images/poster_classic_noir.jpg",
+      "backdrop": "./assets/images/hero_bridge.jpg",
+      "badge": "كلاسيك مضاف",
+      "featured": false,
+      "addedThisWeek": true,
+      "views": 3200,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 19,
+      "license": "Weekly Update Showcase",
+      "description": "نسخة مرممة حديثاً أُضيفت في تحديث هذا الأسبوع، تدور حول لقاء عابر في مقهى ليلي يغير مصير ثلاثة غرباء.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "نسخة مرممة — التحديث الأسبوعي لقسم الكلاسيكيات."
+        },
+        {
+          "start": 6,
+          "end": 12,
+          "text": "كل طاولة هنا تحمل قصة لم تكتمل."
+        }
+      ]
+    },
+    {
+      "id": "dragon-winter-2026",
+      "titleAr": "شتاء الرماد",
+      "titleEn": "Winter of Ash",
+      "year": 2026,
+      "era": "modern",
+      "type": "movie",
+      "rating": 8.6,
+      "durationMin": 132,
+      "quality": "4K",
+      "ageRating": "PG-13",
+      "genres": [
+        "فانتازيا",
+        "أكشن"
+      ],
+      "director": "روبن ستون",
+      "cast": [
+        "إيلا هارت",
+        "مارك إيفانز"
+      ],
+      "poster": "./assets/images/poster_sintel_fantasy.jpg",
+      "backdrop": "./assets/images/hero_dragon.jpg",
+      "badge": "إصدار الأسبوع",
+      "featured": false,
+      "addedThisWeek": true,
+      "views": 4100,
+      "language": "إنجليزي / مترجم عربي",
+      "sizeMb": 26,
+      "license": "Weekly Update Showcase",
+      "description": "حرب شتوية باردة تدور حول بوابة نارية تحرس آخر مدينة دافئة في العالم القديم.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "النار الأخيرة لا يجب أن تنطفئ هذه الليلة."
+        }
+      ]
+    },
+    {
+      "id": "bridge-witness-1979",
+      "titleAr": "شاهد على الضفة (1979)",
+      "titleEn": "River Witness",
+      "year": 1979,
+      "era": "classic",
+      "type": "movie",
+      "rating": 8.1,
+      "durationMin": 109,
+      "quality": "HD",
+      "ageRating": "PG-13",
+      "genres": [
+        "كلاسيك",
+        "جريمة",
+        "دراما"
+      ],
+      "director": "جمال عبد الله",
+      "cast": [
+        "محسن سعدون",
+        "سلوى علي"
+      ],
+      "poster": "./assets/images/poster_night_baghdad.jpg",
+      "backdrop": "./assets/images/hero_bridge.jpg",
+      "badge": "كلاسيك مضاف",
+      "featured": false,
+      "addedThisWeek": true,
+      "views": 2800,
+      "language": "عربي",
+      "sizeMb": 18,
+      "license": "Weekly Update Showcase",
+      "description": "فيلم بوليسي كلاسيكي من أواخر السبعينيات أُعيد إدراجه بجودة محسّنة في دفعة هذا الأسبوع.",
+      "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+      "subtitles": [
+        {
+          "start": 0,
+          "end": 6,
+          "text": "الضفة الهادئة شهدت كل شيء تلك الليلة."
+        }
+      ]
+    }
+  ]
+}

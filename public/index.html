@@ -10,14 +10,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="سينما بلس" />
   <meta name="format-detection" content="telephone=no" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <title>سينما بلس — أفلام حديثة وكلاسيكية</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
@@ -26,7 +26,7 @@
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <div class="brand" id="brandBtn" role="button" tabindex="0" aria-label="العودة إلى الرئيسية">
-        <img src="/assets/icons/icon-192.png" alt="شعار سينما بلس" class="brand-logo" />
+        <img src="./assets/icons/icon-192.png" alt="شعار سينما بلس" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-name">سينما بلس</span>
           <span class="brand-tag">تحديث أسبوعي</span>
@@ -368,7 +368,7 @@
     <div class="modal-sheet small-sheet">
       <button class="modal-close" id="closeAuthModal" aria-label="إغلاق">×</button>
       <div class="auth-header">
-        <img src="/assets/icons/icon-192.png" alt="سينما بلس" class="auth-logo" />
+        <img src="./assets/icons/icon-192.png" alt="سينما بلس" class="auth-logo" />
         <h2 id="authModalTitle">تسجيل الدخول</h2>
         <p id="authModalSub">احفظ قائمتك المفضلة وموضع المشاهدة وتقييماتك على حسابك</p>
       </div>
@@ -402,7 +402,7 @@
     <div class="modal-sheet small-sheet">
       <button class="modal-close" id="closeInstallModal" aria-label="إغلاق">×</button>
       <div class="auth-header">
-        <img src="/assets/icons/apple-touch-icon.png" alt="أيقونة الآيفون" class="auth-logo" />
+        <img src="./assets/icons/apple-touch-icon.png" alt="أيقونة الآيفون" class="auth-logo" />
         <h2 id="installTitle">تثبيت سينما بلس على الآيفون</h2>
         <p>يعمل كتطبيق مستقل بملء الشاشة مباشرة من متصفح Safari بدون الحاجة إلى App Store</p>
       </div>
@@ -471,6 +471,7 @@
   <!-- Toast Notifications -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
-  <script src="/app.js"></script>
+  <script src="./static-api.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

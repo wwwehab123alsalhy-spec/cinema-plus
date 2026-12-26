@@ -103,16 +103,33 @@ function apiHeaders() {
 }
 
 async function apiFetch(url, opts = {}) {
-  const res = await fetch(url, {
-    credentials: 'same-origin',
-    ...opts,
-    headers: { ...apiHeaders(), ...(opts.headers || {}) }
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(data.error || `HTTP ${res.status}`);
+  const adapter = window.CinemaStaticAdapter;
+  if (adapter?.isStatic()) {
+    return adapter.request(url, opts);
   }
-  return data;
+  try {
+    const res = await fetch(url, {
+      credentials: 'same-origin',
+      ...opts,
+      headers: { ...apiHeaders(), ...(opts.headers || {}) }
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (res.status === 404 && !contentType.includes('application/json') && adapter) {
+      adapter.setStatic(true);
+      return adapter.request(url, opts);
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `HTTP ${res.status}`);
+    }
+    return data;
+  } catch (err) {
+    if (adapter && err.name === 'TypeError') {
+      adapter.setStatic(true);
+      return adapter.request(url, opts);
+    }
+    throw err;
+  }
 }
 
 // ---------------- IndexedDB Offline Store ----------------
@@ -185,17 +202,19 @@ async function downloadMovieOffline(movie, onProgress) {
   report(8, 'جاري تجهيز حزمة الفيلم…');
   const cache = await caches.open(OFFLINE_CACHE);
 
-  // 1. Cache metadata & Arabic subtitles bundle (same-origin)
+  // 1. Cache metadata & Arabic subtitles bundle
   const bundleUrl = `/api/movies/${encodeURIComponent(movie.id)}/offline-bundle`;
   let bundleData = { movie, savedAt: new Date().toISOString() };
-  try {
-    const bRes = await fetch(bundleUrl);
-    if (bRes.ok) {
-      await cache.put(bundleUrl, bRes.clone());
-      bundleData = await bRes.json();
+  if (!window.CinemaStaticAdapter?.isStatic()) {
+    try {
+      const bRes = await fetch(bundleUrl);
+      if (bRes.ok) {
+        await cache.put(bundleUrl, bRes.clone());
+        bundleData = await bRes.json();
+      }
+    } catch {
+      // proceed with in-memory movie data
     }
-  } catch {
-    // proceed with in-memory movie data
   }
   report(28, 'تم حفظ البيانات والترجمة العربية…');
 
@@ -1298,7 +1317,7 @@ function bindEvents() {
 // ---------------- Service Worker Registration ----------------
 function registerSW() {
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(err => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(err => {
       console.warn('SW registration skipped:', err.message);
     });
   }
