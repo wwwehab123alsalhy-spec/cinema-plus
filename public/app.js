@@ -10,11 +10,32 @@ const OFFLINE_CACHE = 'cinemaplus-offline-media-v1';
 const IDB_NAME = 'cinemaplus_downloads';
 const IDB_STORE = 'movies';
 
+const GUEST_DATA_KEY = 'cinemaplus_guest_data';
+
+function loadGuestData() {
+  try {
+    const raw = localStorage.getItem(GUEST_DATA_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch { /* ignore */ }
+  return { favorites: [], ratings: {}, progress: {} };
+}
+
+function saveGuestData(data) {
+  try {
+    localStorage.setItem(GUEST_DATA_KEY, JSON.stringify(data));
+  } catch { /* ignore */ }
+}
+
+function activeDataStore() {
+  return state.user || state.guest;
+}
+
 const state = {
   movies: [],
   genres: [],
   updater: null,
   user: null,
+  guest: loadGuestData(),
   token: localStorage.getItem('cinemaplus_token') || '',
   downloads: new Map(), // movieId -> offline record
   currentView: 'home',
@@ -425,7 +446,7 @@ function createMovieCard(movie) {
   el.setAttribute('aria-label', `${movie.titleAr} (${movie.year})`);
 
   const isDl = state.downloads.has(movie.id);
-  const progress = state.user?.progress?.[movie.id];
+  const progress = activeDataStore().progress?.[movie.id];
 
   el.innerHTML = `
     <div class="poster-wrap">
@@ -476,7 +497,7 @@ function renderHome() {
   }
 
   // Continue watching
-  const progressMap = state.user?.progress || {};
+  const progressMap = activeDataStore().progress || {};
   const continueIds = Object.entries(progressMap)
     .sort((a, b) => Date.parse(b[1].updatedAt || 0) - Date.parse(a[1].updatedAt || 0))
     .map(([id]) => id);
@@ -613,26 +634,14 @@ function renderDownloads() {
 
 function renderMyList() {
   const wrap = $('mylistContent');
-  if (!state.user) {
-    wrap.innerHTML = `
-      <div class="empty-state">
-        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-        <h3>سجّل الدخول لعرض قائمتك</h3>
-        <p>أنشئ حساباً مجانياً لحفظ أفلامك المفضلة ومتابعة المشاهدة من أي جهاز.</p>
-        <button class="btn btn-primary" id="mylistLoginBtn">تسجيل الدخول / إنشاء حساب</button>
-      </div>
-    `;
-    $('mylistLoginBtn').onclick = () => openAuthModal('login');
-    return;
-  }
-
-  const favIds = state.user.favorites || [];
+  const favIds = activeDataStore().favorites || [];
   const favMovies = favIds.map(id => state.movies.find(m => m.id === id)).filter(Boolean);
   if (!favMovies.length) {
     wrap.innerHTML = `
       <div class="empty-state">
+        <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
         <h3>قائمتك فارغة حالياً</h3>
-        <p>اضغط على زر «قائمتي» داخل أي فيلم لإضافته هنا.</p>
+        <p>اضغط على زر «قائمتي» داخل أي فيلم لإضافته هنا بدون الحاجة لتسجيل الدخول.</p>
         <button class="btn btn-secondary" id="mylistExploreBtn">استكشف المكتبة</button>
       </div>
     `;
@@ -650,9 +659,10 @@ function renderMyList() {
 function renderProfile() {
   const wrap = $('profileContent');
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const favCount = state.user?.favorites?.length || 0;
+  const store = activeDataStore();
+  const favCount = store.favorites?.length || 0;
   const dlCount = state.downloads.size;
-  const ratedCount = Object.keys(state.user?.ratings || {}).length;
+  const ratedCount = Object.keys(store.ratings || {}).length;
 
   wrap.innerHTML = `
     <div class="profile-wrap">
@@ -673,10 +683,15 @@ function renderProfile() {
         ` : `
           <div class="profile-head" style="justify-content:space-between;flex-wrap:wrap">
             <div>
-              <h3 style="font-size:1.15rem">مرحباً بك في سينما بلس</h3>
-              <span style="color:var(--text-secondary);font-size:0.86rem">سجّل الدخول لحفظ قائمتك ومتابعة المشاهدة</span>
+              <h3 style="font-size:1.15rem">وضع الزائر (تسجيل الدخول اختياري)</h3>
+              <span style="color:var(--text-secondary);font-size:0.86rem">كل الميزات تعمل الآن مباشرة بدون حساب، ومحفوظاتك تُخزّن على جهازك.</span>
             </div>
-            <button class="btn btn-primary" id="profileSignInBtn">تسجيل الدخول</button>
+            <button class="btn btn-secondary" id="profileSignInBtn">تسجيل الدخول (اختياري)</button>
+          </div>
+          <div class="profile-stats">
+            <div class="stat-tile"><strong>${favCount}</strong><span>قائمتي</span></div>
+            <div class="stat-tile"><strong>${dlCount}</strong><span>التنزيلات</span></div>
+            <div class="stat-tile"><strong>${ratedCount}</strong><span>تقييماتي</span></div>
           </div>
         `}
       </div>
@@ -800,13 +815,13 @@ function updateDetailDownloadButton() {
 
 function updateDetailFavButton() {
   if (!state.activeMovie) return;
-  const saved = Boolean(state.user?.favorites?.includes(state.activeMovie.id));
+  const saved = Boolean(activeDataStore().favorites?.includes(state.activeMovie.id));
   $('detailFavLabel').textContent = saved ? 'في قائمتي ✓' : 'قائمتي';
 }
 
 function renderDetailRatingStars(movieId) {
   const wrap = $('detailRatingStars');
-  const current = state.user?.ratings?.[movieId] || 0;
+  const current = activeDataStore().ratings?.[movieId] || 0;
   wrap.innerHTML = '';
   for (let i = 1; i <= 10; i++) {
     const b = document.createElement('button');
@@ -819,8 +834,16 @@ function renderDetailRatingStars(movieId) {
 
 async function toggleFavorite(movieId) {
   if (!state.user) {
-    showToast('سجّل الدخول أولاً لحفظ الأفلام في قائمتك');
-    openAuthModal('login');
+    const list = state.guest.favorites || [];
+    const idx = list.indexOf(movieId);
+    let saved = false;
+    if (idx === -1) { list.unshift(movieId); saved = true; }
+    else { list.splice(idx, 1); saved = false; }
+    state.guest.favorites = list;
+    saveGuestData(state.guest);
+    updateDetailFavButton();
+    if (state.currentView === 'mylist') renderMyList();
+    showToast(saved ? 'أضيف إلى قائمتك على هذا الجهاز' : 'أزيل من قائمتك', 'success');
     return;
   }
   try {
@@ -836,8 +859,11 @@ async function toggleFavorite(movieId) {
 
 async function rateMovie(movieId, score) {
   if (!state.user) {
-    showToast('سجّل الدخول أولاً لتقييم الفيلم');
-    openAuthModal('login');
+    state.guest.ratings = state.guest.ratings || {};
+    state.guest.ratings[movieId] = score;
+    saveGuestData(state.guest);
+    renderDetailRatingStars(movieId);
+    showToast(`تم تسجيل تقييمك: ${score}/10`, 'success');
     return;
   }
   try {
@@ -882,7 +908,7 @@ function openPlayer(movie, preferOffline = false) {
   apiFetch(`/api/movies/${encodeURIComponent(movie.id)}/view`, { method: 'POST' }).catch(() => {});
 
   // Restore saved progress
-  const savedPos = state.user?.progress?.[movie.id]?.positionSec || 0;
+  const savedPos = activeDataStore().progress?.[movie.id]?.positionSec || 0;
 
   video.src = movie.videoUrl || '';
   video.playbackRate = 1;
@@ -944,10 +970,21 @@ function openPlayer(movie, preferOffline = false) {
   // Save watch progress periodically
   if (p.progressSaveTimer) clearInterval(p.progressSaveTimer);
   p.progressSaveTimer = setInterval(() => {
-    if (!state.user || !p.movie) return;
+    if (!p.movie) return;
     const pos = p.previewMode ? p.previewTime : video.currentTime;
     const dur = p.previewMode ? p.previewDuration : (video.duration || 1);
     if (pos > 2) {
+      if (!state.user) {
+        state.guest.progress = state.guest.progress || {};
+        state.guest.progress[p.movie.id] = {
+          positionSec: Math.round(pos),
+          durationSec: Math.round(dur),
+          percent: Math.min(100, Math.round((pos / dur) * 100)),
+          updatedAt: new Date().toISOString()
+        };
+        saveGuestData(state.guest);
+        return;
+      }
       apiFetch('/api/user/progress', {
         method: 'POST',
         body: JSON.stringify({ movieId: p.movie.id, positionSec: pos, durationSec: dur })
@@ -1006,16 +1043,28 @@ function closePlayer() {
   if (p.progressSaveTimer) clearInterval(p.progressSaveTimer);
   const video = $('videoEl');
   // Save final progress snapshot
-  if (state.user && p.movie) {
+  if (p.movie) {
     const pos = p.previewMode ? p.previewTime : video.currentTime;
     const dur = p.previewMode ? p.previewDuration : (video.duration || 1);
     if (pos > 1) {
-      apiFetch('/api/user/progress', {
-        method: 'POST',
-        body: JSON.stringify({ movieId: p.movie.id, positionSec: pos, durationSec: dur })
-      })
-        .then(d => { state.user.progress = d.progress; renderHome(); })
-        .catch(() => {});
+      if (!state.user) {
+        state.guest.progress = state.guest.progress || {};
+        state.guest.progress[p.movie.id] = {
+          positionSec: Math.round(pos),
+          durationSec: Math.round(dur),
+          percent: Math.min(100, Math.round((pos / dur) * 100)),
+          updatedAt: new Date().toISOString()
+        };
+        saveGuestData(state.guest);
+        renderHome();
+      } else {
+        apiFetch('/api/user/progress', {
+          method: 'POST',
+          body: JSON.stringify({ movieId: p.movie.id, positionSec: pos, durationSec: dur })
+        })
+          .then(d => { state.user.progress = d.progress; renderHome(); })
+          .catch(() => {});
+      }
     }
   }
   video.pause();

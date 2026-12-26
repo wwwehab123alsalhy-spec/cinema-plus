@@ -1,6 +1,6 @@
 'use strict';
 
-const SHELL_CACHE = 'cinemaplus-shell-v4';
+const SHELL_CACHE = 'cinemaplus-shell-v5';
 const OFFLINE_CACHE = 'cinemaplus-offline-media-v1';
 
 const SHELL_ASSETS = [
